@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrackingBoost（Trabo）| NyanPro</title>
+<meta name="description" content="TrackingBoost（Trabo）は、VTube Studio のトラッキングやYouTubeライブチャットに合わせて、Live2Dモデルのアニメーションや表情を自動で発動させるWindowsアプリです。">
+<link rel="icon" href="icon.png">
+<style>
+:root{--bg:#121212;--card:#1c1c1f;--text:#ececf1;--muted:#a1a1aa;--accent:#8B5CF6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Hiragino Sans","Yu Gothic UI",sans-serif;line-height:1.8}
+main{max-width:880px;margin:0 auto;padding:48px 20px}
+header{display:flex;align-items:center;gap:20px}
+header img{width:88px;height:88px;border-radius:20px}
+h1{margin:0;font-size:2em}
+.lead{color:var(--muted);margin:4px 0 0}
+h2{margin-top:2.2em;font-size:1.25em;border-left:4px solid var(--accent);padding-left:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border-radius:12px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:1.05em}
+.card p{margin:0;color:var(--muted);font-size:.95em}
+a{color:#b9a2ff}
+code{background:#26262b;padding:1px 6px;border-radius:4px}
+footer{margin-top:3em;padding-top:1em;border-top:1px solid #2a2a2f;color:var(--muted);font-size:.9em}
+</style>
+</head>
+<body>
+<main>
+<header>
+<img src="icon.png" alt="TrackingBoost アイコン">
+<div>
+<h1>TrackingBoost <span style="font-size:.6em;color:var(--muted)">（Trabo）</span></h1>
+<p class="lead">VTuber向け Live2D モデル演出アシスト Windows アプリ by NyanPro</p>
+</div>
+</header>
+
+<p>TrackingBoost（Trabo）は、VTube Studio のトラッキング値や YouTube ライブチャットのコメントに合わせて、Live2D モデルのアニメーション・表情・パラメータを自動で発動させる Windows 10 / 11 用アプリです。インストール不要で、exe をダブルクリックするだけで使えます。</p>
+
+<h2>主な機能</h2>
+<div class="grid">
+<div class="card"><h3>トラッキング連動トリガー</h3><p>口の開きや顔の向きなどが設定した値を超えた瞬間に、ホットキーやアニメーションを1回だけ再生します。</p></div>
+<div class="card"><h3>YouTube ライブチャット連動</h3><p>自分の配信のチャットに特定の言葉が来たら、モデルの動作を発動します。</p></div>
+<div class="card"><h3>表情・アニメーション再生</h3><p>表情の適用と保持、motion3.json の直接再生、複数ステップのシーケンスに対応。</p></div>
+<div class="card"><h3>iPhone 口トラッキング</h3><p>iPhone の顔トラッキングから口の動きを受け取り、モデルに反映します。</p></div>
+</div>
+
+<h2>Google アカウント / YouTube データの扱い</h2>
+<p>YouTube ライブチャット連動を使う場合のみ、Google でログインし、読み取り専用の権限 <code>youtube.readonly</code> を許可していただきます。この権限は、<strong>ご自身のチャンネルで配信中のライブ配信を見つけ、そのライブチャットのコメントを読む</strong>ためだけに使います。YouTube への投稿・変更・削除は行いません。</p>
+<ul>
+<li>コメントはお使いの PC 内で処理するだけで、保存も外部送信もしません。</li>
+<li>ログイン情報（トークン）は PC 内に暗号化して保存し、運営者のサーバーには送りません。</li>
+<li>アプリの「接続解除」や Google アカウントの設定から、いつでも許可を取り消せます。</li>
+</ul>
+<p>詳しくは <a href="privacy.html">プライバシーポリシー</a> をご覧ください。</p>
+
+<h2>動作環境</h2>
+<ul>
+<li>Windows 10 / 11（64bit）</li>
+<li>VTube Studio（プラグイン API を有効にしてください）</li>
+</ul>
+
+<footer>
+<p><a href="privacy.html">プライバシーポリシー</a> ・ <a href="terms.html">利用規約</a></p>
+<p>お問い合わせ: 【連絡先メールアドレス】</p>
+<p>© 2026 NyanPro. YouTube は Google LLC の商標です。VTube Studio は Denchi の製品です。</p>
+</footer>
+</main>
+</body>
+</html>

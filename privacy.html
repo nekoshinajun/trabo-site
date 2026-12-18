@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrackingBoost プライバシーポリシー / Privacy Policy</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI","Hiragino Sans","Yu Gothic UI",sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.8;color:#222}
+h1{font-size:1.6em}h2{font-size:1.2em;margin-top:2em;border-bottom:1px solid #ddd}
+small{color:#666}
+</style>
+</head>
+<body>
+<p><a href="./">← TrackingBoost（Trabo）トップ</a></p>
+<h1>TrackingBoost プライバシーポリシー</h1>
+<p><small>最終更新日: 2026年12月18日</small></p>
+<p>NyanPro（以下「運営者」）は、Windows用アプリ「TrackingBoost」（以下「本アプリ」）における利用者の情報の取り扱いを以下のとおり定めます。</p>
+
+<h2>1. 本アプリがアクセスする情報</h2>
+<p>本アプリは、利用者が「YouTubeに接続」を選んだ場合に限り、Google OAuth を通じて利用者の許可を得て、YouTube Data API の読み取り専用スコープ（<code>https://www.googleapis.com/auth/youtube.readonly</code>）を使用します。これにより以下の情報を読み取ります。</p>
+<ul>
+<li>利用者自身のチャンネルで配信中のライブ配信の情報（ライブチャットIDの取得のため）</li>
+<li>そのライブ配信のライブチャットのメッセージ（利用者が設定した条件に一致したときに、VTube Studio のモデルの動作を発動させるため）</li>
+</ul>
+<p>本アプリは、YouTube上のデータの投稿・変更・削除は一切行いません。</p>
+
+<h2>2. 情報の利用目的</h2>
+<p>取得した情報は、利用者のPC上で、利用者が設定したトリガー（例: 特定の言葉を含むコメント）に応じてVTube Studioのモデルを動かす目的にのみ使用します。広告、プロファイリング、機械学習の学習、その他の目的には使用しません。</p>
+
+<h2>3. 情報の保存</h2>
+<ul>
+<li>ライブチャットのメッセージ内容は、処理のためにメモリ上で一時的に扱うだけで、ファイルやログには保存しません。</li>
+<li>再ログインを不要にするためのGoogleの認証トークン（リフレッシュトークン）は、利用者のPC内にのみ、Windowsの暗号化機能（DPAPI）で暗号化して保存します。</li>
+<li>アプリの設定は利用者のPC内（%AppData%）にのみ保存します。</li>
+</ul>
+
+<h2>4. 第三者への提供・送信</h2>
+<p>本アプリは、取得した情報を運営者のサーバーや第三者に送信・提供・販売しません。本アプリの通信先は、Google（認証およびYouTube Data API）と、利用者のPC内またはLAN内で動作するVTube Studio・iPhoneアプリのみです。</p>
+
+<h2>5. Google API サービスのユーザーデータに関するポリシーへの準拠</h2>
+<p>本アプリによる Google API から受け取った情報の使用および他のアプリへの転送は、<a href="https://developers.google.com/terms/api-services-user-data-policy">Google API サービスのユーザーデータに関するポリシー</a>（限定使用の要件を含む）に準拠します。</p>
+
+<h2>6. YouTube API サービス</h2>
+<p>本アプリは YouTube API サービスを使用しています。本アプリを利用してYouTubeに接続することで、利用者は <a href="https://www.youtube.com/t/terms">YouTube 利用規約</a> に同意したものとみなされます。Google による情報の取り扱いについては <a href="https://policies.google.com/privacy">Google プライバシー ポリシー</a> をご覧ください。</p>
+
+<h2>7. アクセス許可の取り消しとデータの削除</h2>
+<ul>
+<li>本アプリの「接続解除」で、PC内に保存した認証トークンを削除できます。</li>
+<li>Googleアカウントの <a href="https://security.google.com/settings/security/permissions">サードパーティ製のアプリとサービス</a> ページから、本アプリへのアクセス許可をいつでも取り消せます。</li>
+<li>本アプリをアンインストールし %AppData% 内の TrackingBoost フォルダを削除すると、本アプリが保存したすべての情報が削除されます。</li>
+</ul>
+
+<h2>8. お問い合わせ</h2>
+<p>NyanPro<br>メール: 【連絡先メールアドレス】</p>
+
+<h2>9. 改定</h2>
+<p>本ポリシーを変更する場合は、このページで告知します。</p>
+
+<hr>
+<h1>TrackingBoost Privacy Policy</h1>
+<p><small>Last updated: December 18, 2026</small></p>
+<p>TrackingBoost is a Windows app by NyanPro. When you choose “Connect to YouTube”, the app asks for your permission through Google OAuth and uses the read-only scope <code>https://www.googleapis.com/auth/youtube.readonly</code> to read (1) your own channel’s active live broadcast and (2) that broadcast’s live chat messages, only to trigger VTube Studio model actions you configured. It never posts, edits or deletes anything on YouTube.</p>
+<p>Chat messages are processed in memory only and are not saved to files or logs. Your Google refresh token is stored only on your PC, encrypted with Windows DPAPI. No data is sent to the developer’s servers or to any third party, and no data is sold or used for advertising or AI/ML training.</p>
+<p>TrackingBoost’s use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+<p>TrackingBoost uses YouTube API Services. By connecting to YouTube you agree to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+<p>You can disconnect in the app (deletes the stored token), revoke access at <a href="https://security.google.com/settings/security/permissions">Google Account permissions</a>, and delete all local data by removing the TrackingBoost folder in %AppData%.</p>
+<p>Contact: NyanPro, [contact email]</p>
+</body>
+</html>
