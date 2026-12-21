@@ -6,7 +6,7 @@
 <title>TrackingBoost プライバシーポリシー / Privacy Policy</title>
 <style>
 body{font-family:system-ui,-apple-system,"Segoe UI","Hiragino Sans","Yu Gothic UI",sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.8;color:#222}
-h1{font-size:1.6em}h2{font-size:1.2em;margin-top:2em;border-bottom:1px solid #ddd}
+h1{font-size:1.6em}h2{font-size:1.2em;margin-top:2em;border-bottom:1px solid #ddd}h3{font-size:1.05em;margin-top:1.4em}
 small{color:#666}
 </style>
 </head>
@@ -35,26 +35,52 @@ small{color:#666}
 <li>アプリの設定は利用者のPC内（%AppData%）にのみ保存します。</li>
 </ul>
 
-<h2>4. 第三者への提供・送信</h2>
+<h2>4. データの保護（セキュリティ対策）</h2>
+<p>本アプリは、Google API から取得したデータと認証情報を守るため、次の対策を実装しています。</p>
+<h3>通信の暗号化</h3>
+<ul>
+<li>Google の認証サーバーおよび YouTube Data API との通信は、すべて HTTPS（TLS）で暗号化しています。TLS 証明書の検証は無効化していません。</li>
+<li>ライブチャットのストリーミング受信（gRPC）でも TLS を必須としており、暗号化されていない接続ではアクセストークンを送信しません。</li>
+</ul>
+<h3>アクセストークン・リフレッシュトークンの保存と保護</h3>
+<ul>
+<li>アクセストークンはメモリ上でのみ扱い、ファイルやログには保存しません。</li>
+<li>リフレッシュトークンは、Windows のデータ保護 API（DPAPI）で暗号化したうえで、利用者のPC内の設定ファイル（%AppData%\TrackingBoost 内）にのみ保存します。平文では保存しません。DPAPI による暗号化は利用者の Windows ユーザーアカウントに結び付いているため、別の Windows ユーザーや、ファイルをコピーした別のPCでは復号できません。</li>
+<li>Google アカウントのパスワードは本アプリに入力されることはなく、本アプリが取得・保存することもありません。</li>
+</ul>
+<h3>ユーザーデータの取り扱い</h3>
+<ul>
+<li>ライブチャットのメッセージ、スーパーチャット、メンバーシップ関連のイベントの情報は、メモリ上で処理するだけで、ファイル・データベース・ログには保存しません。メモリ上の情報は、切断時またはアプリの終了時に破棄されます。</li>
+<li>本アプリの診断用ログ（debug.log）には、トークン・認可コード・クライアントシークレットのほか、コメント本文、投稿者の名前やID、スーパーチャットの金額、メンバーシップの情報を書き込みません。記録するのは、イベントの種類、件数、接続状態、エラーのみです。</li>
+<li>運営者はサーバーを運用しておらず、利用者のデータを受け取りません。データが運営者や第三者のサーバーに保存されることはありません。</li>
+</ul>
+<h3>不正アクセスの防止</h3>
+<ul>
+<li>要求する権限は、YouTube の読み取り専用スコープ（<code>youtube.readonly</code>）のみです。YouTube 上のデータを変更できる権限は要求しません。</li>
+<li>Google へのログインには、インストール型アプリ向けの OAuth 2.0 の手順を使用し、PKCE と state パラメータにより、認可コードの横取りやなりすましによる不正なログインを防いでいます。</li>
+<li>ログイン時に Google からの応答を受け取る待ち受けは、ログインの間だけ利用者のPC内（127.0.0.1）で一時的に開き、完了後すぐに閉じます。PCの外部からは接続できません。</li>
+</ul>
+
+<h2>5. 第三者への提供・送信</h2>
 <p>本アプリは、取得した情報を運営者のサーバーや第三者に送信・提供・販売しません。本アプリの通信先は、Google（認証およびYouTube Data API）と、利用者のPC内またはLAN内で動作するVTube Studio・iPhoneアプリのみです。</p>
 
-<h2>5. Google API サービスのユーザーデータに関するポリシーへの準拠</h2>
+<h2>6. Google API サービスのユーザーデータに関するポリシーへの準拠</h2>
 <p>本アプリによる Google API から受け取った情報の使用および他のアプリへの転送は、<a href="https://developers.google.com/terms/api-services-user-data-policy">Google API サービスのユーザーデータに関するポリシー</a>（限定使用の要件を含む）に準拠します。</p>
 
-<h2>6. YouTube API サービス</h2>
+<h2>7. YouTube API サービス</h2>
 <p>本アプリは YouTube API サービスを使用しています。本アプリを利用してYouTubeに接続することで、利用者は <a href="https://www.youtube.com/t/terms">YouTube 利用規約</a> に同意したものとみなされます。Google による情報の取り扱いについては <a href="https://policies.google.com/privacy">Google プライバシー ポリシー</a> をご覧ください。</p>
 
-<h2>7. アクセス許可の取り消しとデータの削除</h2>
+<h2>8. アクセス許可の取り消しとデータの削除</h2>
 <ul>
-<li>本アプリの「YouTube連携」画面の「切断」で、PC内に保存した認証トークンを削除できます。</li>
+<li>本アプリの「YouTube連携」画面の「切断」で、YouTubeへの接続を停止し、PC内に保存した認証トークンを削除できます。メモリ上で処理中の情報も破棄されます。</li>
 <li>Googleアカウントの <a href="https://security.google.com/settings/security/permissions">サードパーティ製のアプリとサービス</a> ページから、本アプリへのアクセス許可をいつでも取り消せます。</li>
 <li>本アプリをアンインストールし %AppData% 内の TrackingBoost フォルダを削除すると、本アプリが保存したすべての情報が削除されます。</li>
 </ul>
 
-<h2>8. お問い合わせ</h2>
+<h2>9. お問い合わせ</h2>
 <p>NyanPro<br>メール: <a href="mailto:nekosyusi@gmail.com">nekosyusi@gmail.com</a></p>
 
-<h2>9. 改定</h2>
+<h2>10. 改定</h2>
 <p>本ポリシーを変更する場合は、このページで告知します。</p>
 
 <hr>
@@ -62,6 +88,14 @@ small{color:#666}
 <p><small>Last updated: December 21, 2026</small></p>
 <p>TrackingBoost is a Windows app by NyanPro. When you choose “Connect to YouTube”, the app asks for your permission through Google OAuth and uses the read-only scope <code>https://www.googleapis.com/auth/youtube.readonly</code> to read (1) your own channel’s active live broadcast and (2) that broadcast’s live chat messages, Super Chat details (text, amount/currency, author identifier) and membership events in the same live chat (event type — new membership, upgrade, milestone, gift purchase or gift received — membership level name, number of months and number of gifted memberships; the gifter’s channel ID and milestone comments are not used), only to trigger VTube Studio model actions you configured. It never posts, edits or deletes anything on YouTube.</p>
 <p>Chat messages and membership event details are processed in memory only and are not saved to files or logs. Your Google refresh token is stored only on your PC, encrypted with Windows DPAPI. No data is sent to the developer’s servers or to any third party, and no data is sold or used for advertising or AI/ML training.</p>
+<h2>Data protection</h2>
+<ul>
+<li><strong>Encryption in transit:</strong> all communication with Google’s OAuth servers and the YouTube Data API uses HTTPS (TLS) with certificate verification enabled. The live chat stream (gRPC) also requires TLS, and access tokens are never sent over an unencrypted connection.</li>
+<li><strong>Token storage:</strong> access tokens are kept in memory only and are never written to files or logs. The refresh token is encrypted with the Windows Data Protection API (DPAPI) and stored only in the app’s settings file on your PC (in %AppData%\TrackingBoost); it is never stored in plaintext. DPAPI encryption is tied to your Windows user account, so the token cannot be decrypted by another Windows user or on another PC. The app never sees or stores your Google password.</li>
+<li><strong>User data:</strong> chat messages, Super Chat details and membership events are processed in memory only and are discarded when you disconnect or quit the app. They are never written to files, databases or logs. The diagnostic log (debug.log) never contains tokens, authorization codes, the client secret, comment text, author names or IDs, Super Chat amounts or membership details; it records only event types, counts, connection states and errors. The developer runs no server and receives no user data.</li>
+<li><strong>Preventing unauthorized access:</strong> the app requests only the read-only scope <code>youtube.readonly</code>. Sign-in uses Google’s OAuth 2.0 flow for installed apps with PKCE and a state parameter to prevent authorization code interception and forged sign-ins. The local listener that receives Google’s sign-in response binds only to 127.0.0.1 (not reachable from other computers) and is closed as soon as sign-in completes.</li>
+<li><strong>Deleting data:</strong> “Disconnect” stops the connection and deletes the stored token from your PC; you can also revoke access in your Google Account (link below) and remove all local data by deleting the TrackingBoost folder in %AppData%.</li>
+</ul>
 <p>TrackingBoost’s use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
 <p>TrackingBoost uses YouTube API Services. By connecting to YouTube you agree to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
 <p>No person, including the developer, reads this data. You can click “Disconnect” on the app’s YouTube page (deletes the stored token), revoke access at <a href="https://security.google.com/settings/security/permissions">Google Account permissions</a>, and delete all local data by removing the TrackingBoost folder in %AppData%.</p>
