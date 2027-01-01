@@ -13,7 +13,7 @@ small{color:#666}
 <body>
 <p><a href="./">← TrackingBoost（Trabo）トップ</a></p>
 <h1>TrackingBoost プライバシーポリシー</h1>
-<p><small>最終更新日: 2026年12月26日</small></p>
+<p><small>最終更新日: 2027年1月1日</small></p>
 <p>NyanPro（以下「運営者」）は、Windows用アプリ「TrackingBoost」（以下「本アプリ」）における利用者の情報の取り扱いを以下のとおり定めます。</p>
 
 <h2>1. 本アプリがアクセスする情報</h2>
@@ -33,6 +33,7 @@ small{color:#666}
 <li>ライブチャットのメッセージ内容およびメンバーシップ関連のイベントの情報（プラン名・継続月数・ギフト購入個数など）は、処理のためにメモリ上で一時的に扱うだけで、ファイルやログには保存しません。</li>
 <li>再ログインを不要にするためのGoogleの認証トークン（リフレッシュトークン）は、利用者のPC内にのみ、Windowsの暗号化機能（DPAPI）で暗号化して保存します。</li>
 <li>アプリの設定は利用者のPC内（%AppData%）にのみ保存します。</li>
+<li>YouTube API の使用量を確認するため、APIの種類ごとの当日の呼び出し回数（回数のみ）を設定ファイルに保存し、1時間ごとに診断用ログに記録します。コメントの内容や個人を識別できる情報は含みません。</li>
 </ul>
 
 <h2>4. データの保護（セキュリティ対策）</h2>
@@ -62,7 +63,7 @@ small{color:#666}
 </ul>
 
 <h2>5. 第三者への提供・送信</h2>
-<p>本アプリは、取得した情報を運営者のサーバーや第三者に送信・提供・販売しません。本アプリの通信先は、Google（認証およびYouTube Data API）と、利用者のPC内またはLAN内で動作するVTube Studio・iPhoneアプリのみです。</p>
+<p>本アプリは、取得した情報を運営者のサーバーや第三者に送信・提供・販売しません。本アプリの通信先は、Google（認証およびYouTube Data API）、Twitch（認証、Twitch API および EventSub。利用者がTwitchに接続した場合のみ）と、利用者のPC内またはLAN内で動作するVTube Studio・iPhoneアプリのみです。</p>
 
 <h2>6. Google API サービスのユーザーデータに関するポリシーへの準拠</h2>
 <p>本アプリによる Google API から受け取った情報の使用および他のアプリへの転送は、<a href="https://developers.google.com/terms/api-services-user-data-policy">Google API サービスのユーザーデータに関するポリシー</a>（限定使用の要件を含む）に準拠します。</p>
@@ -77,17 +78,48 @@ small{color:#666}
 <li>本アプリをアンインストールし %AppData% 内の TrackingBoost フォルダを削除すると、本アプリが保存したすべての情報が削除されます。</li>
 </ul>
 
-<h2>9. お問い合わせ</h2>
+<h2>9. Twitch 連携</h2>
+<p>利用者が本アプリの「Twitch連携」画面で接続した場合に限り、本アプリは Twitch の公式のデバイス認証（利用者が Twitch の公式ページでコードを入力して許可する方式）で利用者の許可を得て、Twitch のデータを読み取ります。要求する権限は読み取り専用の次のスコープのみで、Twitch 上のデータの投稿・変更・削除は一切行いません：<code>user:read:chat</code>、<code>bits:read</code>、<code>channel:read:subscriptions</code>、<code>channel:read:redemptions</code>、<code>moderator:read:followers</code>。</p>
+<h3>取得する情報と利用目的</h3>
+<ul>
+<li>利用者自身の Twitch アカウントのユーザーIDとログイン名（接続先のチャンネルを特定し、画面に表示するため）</li>
+<li>利用者自身のチャンネルで発生した次のイベント：チャットのメッセージ（本文と投稿者の識別子）、Cheer（Bits の数）、サブスクライブ、サブスクの継続（継続月数）、ギフトサブ（個数）、チャンネルポイントの特典の引き換え（特典名）、フォロー、レイド（レイド元チャンネルの識別子と人数）</li>
+</ul>
+<p>これらは、利用者のPC上で、利用者が設定したトリガーに応じて VTube Studio のモデルを動かす目的にのみ使用します。広告、プロファイリング、AI・機械学習モデルの学習、その他の目的には使用しません。運営者を含め、人がこれらのデータを閲覧することはありません。</p>
+<h3>認証情報の保存と保護</h3>
+<ul>
+<li>Twitch のパスワードは本アプリに入力されることはなく、本アプリが取得・保存することもありません。</li>
+<li>アクセストークンはメモリ上でのみ扱い、ファイルやログには保存しません。有効期限が近づくと、接続を保ったまま自動で更新します。</li>
+<li>再ログインを不要にするためのリフレッシュトークンは、Windows のデータ保護 API（DPAPI）で暗号化したうえで、利用者のPC内の設定ファイル（%AppData%\TrackingBoost 内）にのみ保存します。平文では保存しません。</li>
+<li>Twitch との通信（id.twitch.tv、api.twitch.tv、eventsub.wss.twitch.tv）は、すべて TLS で暗号化しています。</li>
+</ul>
+<h3>保存期間</h3>
+<ul>
+<li>チャットのメッセージとイベントの情報は、メモリ上で処理するだけで、ファイル・データベース・ログには保存しません。重複して処理しないためのイベントの識別子も、メモリ上に一時的に保持するだけです。これらは接続の終了時またはアプリの終了時に破棄されます。</li>
+<li>診断用ログ（debug.log）には、トークン、コメント本文、視聴者の名前やID、Bits の数、特典名を書き込みません。記録するのは、接続状態、エラー、発動したトリガーの名前のみです。</li>
+<li>リフレッシュトークンは、利用者が「ログアウト」するまで、利用者のPC内に保存されます。</li>
+</ul>
+<h3>第三者への提供</h3>
+<p>Twitch から取得した情報を、運営者のサーバーや第三者に送信・提供・販売しません。運営者はサーバーを運用しておらず、利用者のデータを受け取りません。</p>
+<h3>接続解除・ログアウト・アクセス許可の取り消し</h3>
+<ul>
+<li><strong>接続解除</strong>：受信を停止します。保存したログイン情報は残るため、次回はログインし直さずに接続できます。</li>
+<li><strong>ログアウト</strong>：受信を停止し、PC内に保存したログイン情報（リフレッシュトークン）を削除したうえで、Twitch に対してトークンの無効化を依頼します。次回の接続では、あらためてログインが必要です。</li>
+<li>Twitch の <a href="https://www.twitch.tv/settings/connections">設定 → 接続</a> ページから、本アプリへのアクセス許可をいつでも取り消せます。</li>
+<li>本アプリをアンインストールし %AppData% 内の TrackingBoost フォルダを削除すると、本アプリが保存したすべての情報が削除されます。</li>
+</ul>
+
+<h2>10. お問い合わせ</h2>
 <p>NyanPro<br>メール: <a href="mailto:nyanpro.info@gmail.com">nyanpro.info@gmail.com</a></p>
 
-<h2>10. 改定</h2>
+<h2>11. 改定</h2>
 <p>本ポリシーを変更する場合は、このページで告知します。</p>
 
 <hr>
 <h1>TrackingBoost Privacy Policy</h1>
-<p><small>Last updated: December 26, 2026</small></p>
+<p><small>Last updated: January 1, 2027</small></p>
 <p>TrackingBoost is a Windows app by NyanPro. When you choose “Connect to YouTube”, the app asks for your permission through Google OAuth and uses the read-only scope <code>https://www.googleapis.com/auth/youtube.readonly</code> to read (1) your own channel’s active live broadcast and (2) that broadcast’s live chat messages, Super Chat details (text, amount/currency, author identifier) and membership events in the same live chat (event type — new membership, upgrade, milestone, gift purchase or gift received — membership level name, number of months and number of gifted memberships; the gifter’s channel ID and milestone comments are not used), only to trigger VTube Studio model actions you configured. It never posts, edits or deletes anything on YouTube.</p>
-<p>Chat messages and membership event details are processed in memory only and are not saved to files or logs. Your Google refresh token is stored only on your PC, encrypted with Windows DPAPI. No data is sent to the developer’s servers or to any third party, and no data is sold or used for advertising or AI/ML training.</p>
+<p>Chat messages and membership event details are processed in memory only and are not saved to files or logs. Your Google refresh token is stored only on your PC, encrypted with Windows DPAPI. The app communicates only with Google, with Twitch (only if you connect to Twitch) and with VTube Studio / the iPhone app on your PC or LAN. No data is sent to the developer’s servers or to any third party, and no data is sold or used for advertising or AI/ML training.</p>
 <h2>Data protection</h2>
 <ul>
 <li><strong>Encryption in transit:</strong> all communication with Google’s OAuth servers and the YouTube Data API uses HTTPS (TLS) with certificate verification enabled. The live chat stream (gRPC) also requires TLS, and access tokens are never sent over an unencrypted connection.</li>
@@ -96,6 +128,18 @@ small{color:#666}
 <li><strong>Preventing unauthorized access:</strong> the app requests only the read-only scope <code>youtube.readonly</code>. Sign-in uses Google’s OAuth 2.0 flow for installed apps with PKCE and a state parameter to prevent authorization code interception and forged sign-ins. The local listener that receives Google’s sign-in response binds only to 127.0.0.1 (not reachable from other computers) and is closed as soon as sign-in completes.</li>
 <li><strong>Deleting data:</strong> “Disconnect” stops the connection and deletes the stored token from your PC; you can also revoke access in your Google Account (link below) and remove all local data by deleting the TrackingBoost folder in %AppData%.</li>
 </ul>
+<h2>Twitch</h2>
+<p>Only when you connect on the app’s Twitch page, TrackingBoost asks for your permission through Twitch’s official device authorization (you enter a code on Twitch’s own page) and requests only these read-only scopes: <code>user:read:chat</code>, <code>bits:read</code>, <code>channel:read:subscriptions</code>, <code>channel:read:redemptions</code>, <code>moderator:read:followers</code>. It never posts, edits or deletes anything on Twitch.</p>
+<ul>
+<li><strong>Data read:</strong> your own Twitch user ID and login name (to identify and show the connected channel), and these events on your own channel: chat messages (text and chatter identifier), Cheers (number of Bits), subscriptions, resubscriptions (number of months), gifted subscriptions (count), channel point redemptions (reward title), follows and raids (raiding channel identifier and viewer count).</li>
+<li><strong>Purpose:</strong> only to trigger the VTube Studio model actions you configured, on your PC. Not used for advertising, profiling or AI/ML training; no person, including the developer, reads this data.</li>
+<li><strong>Credentials:</strong> the app never sees your Twitch password. The access token is kept in memory only and is renewed automatically before it expires, without dropping the connection. The refresh token is encrypted with Windows DPAPI and stored only in the app’s settings file on your PC (in %AppData%\TrackingBoost). All communication with Twitch (id.twitch.tv, api.twitch.tv, eventsub.wss.twitch.tv) uses TLS.</li>
+<li><strong>Retention:</strong> chat messages and events are processed in memory only and are discarded when the connection ends or the app quits; event IDs used to avoid duplicate processing are also kept in memory only. The diagnostic log never contains tokens, comment text, viewer names or IDs, Bits counts or reward titles; it records only connection states, errors and the names of triggers that fired. The refresh token stays on your PC until you log out.</li>
+<li><strong>Sharing:</strong> nothing received from Twitch is sent, shared or sold to the developer or any third party. The developer runs no server.</li>
+<li><strong>Disconnect, log out and revoke:</strong> “Disconnect” stops receiving and keeps the saved login, so you can reconnect without signing in. “Log out” stops receiving, deletes the saved login (refresh token) from your PC and asks Twitch to revoke the token; you sign in again next time. You can also revoke access at any time in Twitch <a href="https://www.twitch.tv/settings/connections">Settings → Connections</a>, and delete all local data by removing the TrackingBoost folder in %AppData%.</li>
+</ul>
+<h2>YouTube API usage counts</h2>
+<p>To monitor YouTube API quota use, the app saves today’s request counts per API method (counts only) in its settings file and writes them to the diagnostic log once an hour. They contain no chat content or personally identifiable information.</p>
 <p>TrackingBoost’s use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
 <p>TrackingBoost uses YouTube API Services. By connecting to YouTube you agree to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
 <p>No person, including the developer, reads this data. You can click “Disconnect” on the app’s YouTube page (deletes the stored token), revoke access at <a href="https://security.google.com/settings/security/permissions">Google Account permissions</a>, and delete all local data by removing the TrackingBoost folder in %AppData%.</p>
